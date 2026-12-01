@@ -7,11 +7,13 @@ export const router = createBrowserRouter([
         children: [
             {
                 path: "/",
-                element: <h1>Bills</h1>
+            },
+            {
+                path: "/bills/",
             },
             {
                 path: "/bills/:id",
-                element: <h1>Bill products</h1>
+                element: <h1>Produtos da conta</h1>
             },
             {
                 path: "/history",
