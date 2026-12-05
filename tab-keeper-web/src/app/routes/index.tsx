@@ -1,13 +1,24 @@
 import { createBrowserRouter } from "react-router-dom"
 import { MainLayout } from "../layouts/MainLayout"
+import { LoginView } from "../../features/auth/view/LoginView"
+import { useLoginViewModel } from "../../features/auth/viewmodel/login.viewmodel"
+
+function LoginPage(){
+    const viewmodel = useLoginViewModel()
+
+    return <LoginView {...viewmodel}/>
+
+}
 
 export const router = createBrowserRouter([
     {
+        path: "/login",
+        element: <LoginPage/>
+    },
+
+    {
         element: <MainLayout/>,
         children: [
-            {
-                path: "/",
-            },
             {
                 path: "/bills/",
             },
