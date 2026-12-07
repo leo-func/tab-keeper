@@ -9,7 +9,7 @@ const navigationItems = [
     },
     {
         label: "Sair",
-        path: "/",
+        path: "/login",
         icon: DoorOpen
     }
 ]

@@ -8,4 +8,11 @@ if (!supabaseKey || !supabaseUrl) {
     throw new Error("Variaveis de ambiente estão faltando.")
 }
 
-export const supabase = createClient(supabaseUrl, supabaseKey)
+export const supabase = createClient(supabaseUrl, supabaseKey, {
+    auth: {
+        storage: localStorage,
+        autoRefreshToken: true,
+        persistSession: true,
+        detectSessionInUrl: true
+    }
+})
