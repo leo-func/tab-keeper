@@ -4,9 +4,9 @@ import { MobileNavigation } from "../../shared/components/MobileNavigation";
 
 export function MainLayout() {
     return (
-        <div className="min-h-screen">
+        <div className="flex h-dvh overflow-hidden bg-[#1C1C1E]">
             <SideBar/>
-            <main className="flex-1">
+            <main className="min-h-0 min-w-0 flex-1 overflow-hidden">
                 <Outlet/>
             </main>
             <MobileNavigation/>

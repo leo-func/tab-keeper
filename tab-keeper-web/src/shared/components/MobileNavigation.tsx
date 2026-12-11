@@ -14,12 +14,11 @@ const navigationItems = [
     }
 ]
 
-export function 
-MobileNavigation() {
+export function MobileNavigation() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed inset-x-0 bottom-0 z-50 flex border-t border-gray-200 bg-white p-2 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 flex border-t border-gray-200 bg-[#232326] p-2 md:hidden"
     >
       {navigationItems.map((item) => {
         const Icon = item.icon;
@@ -32,7 +31,7 @@ MobileNavigation() {
             className={({ isActive }) =>
               `flex flex-1 flex-col items-center gap-1 rounded-lg py-2 text-xs transition-colors ${
                 isActive
-                  ? "font-semibold text-gray-900"
+                  ? "bg-[#2E2E32] text-[#C9A24B]"
                   : "text-gray-500"
               }`
             }
