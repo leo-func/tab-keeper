@@ -52,7 +52,7 @@ export function BillsView({
           <ul className="flex mb-42 md:mb-12 lg:mb-24 min-h-0 flex-1 overflow-y-auto flex-col gap-6">
             {bills.map((item) => (
               <li key={item.id}>
-                <button className="flex flex-row w-full bg-[#2E2E32] rounded-sm p-4 text-left" onClick={() => goToBillProducts(item.id)}>
+                <button className="flex flex-row w-full bg-[#2E2E32] rounded-sm p-4 text-left" onClick={() => goToBillProducts(item)}>
 
                     <div className="flex flex-col w-full justify-between">
                       <h2 className="font-bold text-white">{item.name}</h2>
