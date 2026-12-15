@@ -4,6 +4,8 @@ import { LoginView } from "../../features/auth/view/LoginView"
 import { useLoginViewModel } from "../../features/auth/viewmodel/login.viewmodel"
 import { BillsView } from "../../features/bills/view/BillsView"
 import { useBillsViewModel } from "../../features/bills/viewmodel/bills.viewmodel"
+import { BillProductsView } from "../../features/bill-products/view/BillProductView"
+import { useBillProductViewModel } from "../../features/bill-products/viewmodel/billProduct.viewmodel"
 
 function LoginPage(){
     const viewmodel = useLoginViewModel()
@@ -16,6 +18,12 @@ function BillPage() {
     const viewmodel = useBillsViewModel()
 
     return <BillsView {...viewmodel}/>
+}
+
+function BillProductPage() {
+    const viewmodel = useBillProductViewModel()
+    
+    return <BillProductsView {...viewmodel}/>
 }
 
 export const router = createBrowserRouter([
@@ -33,7 +41,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/bills/:id",
-                element: <h1>Produtos da conta</h1>
+                element: <BillProductPage/>
             },
             {
                 path: "/history",
