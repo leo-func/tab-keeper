@@ -44,8 +44,15 @@ export function useBillsViewModel() {
         }
     }
 
-    function goToBillProducts(billId: string) {
-        navigate(`/bills/${billId}`)    
+    function goToBillProducts(bill: Bill) {
+        navigate(`/bills/${bill.id}`, {
+            state: {
+                name: bill.name,
+                total: bill.total,
+                paidInAdvance: bill.prepaid_amount
+            },
+            replace: true
+        })    
     }
     
     useEffect(() => {
