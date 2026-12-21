@@ -10,7 +10,8 @@ export function BillProductsView({
     error,
     hasMore,
     HandleBillProducts,
-    state
+    state,
+    id
 } : ReturnType<typeof useBillProductViewModel>) {
 
     const navigate = useNavigate()
@@ -32,7 +33,7 @@ export function BillProductsView({
                     Contas
                 </button>
 
-                <button className="flex rounded-lg items-center gap-2 font-semibold p-2 bg-[#2E2E32] cursor-pointer">
+                <button className="flex rounded-lg items-center gap-2 font-semibold p-2 bg-[#2E2E32] cursor-pointer" onClick={() => navigate(`/bills/${id}/history`)}>
                     <HistoryIcon color="#C9A24B" size={16}/>
                     <span className="text-white text-sm">Histórico</span>
                 </button>
