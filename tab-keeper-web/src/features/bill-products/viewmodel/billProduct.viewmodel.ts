@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { BillProduct } from "../model/billProduct.model";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { BillProductRepository } from "../repositories/billProduct.repository";
 import { useBillsViewModel } from "../../bills/viewmodel/bills.viewmodel";
 import { BillsRepository } from "../../bills/repositories/bill.repository";
@@ -21,7 +21,7 @@ export function useBillProductViewModel() {
 
     const { id } = useParams();
     const { state } = useLocation()
-
+    const navigate = useNavigate()
     
 
     useEffect(() => {
@@ -73,6 +73,7 @@ export function useBillProductViewModel() {
         error,
         hasMore,
         HandleBillProducts,
-        state
+        state,
+        id
     };
 }
