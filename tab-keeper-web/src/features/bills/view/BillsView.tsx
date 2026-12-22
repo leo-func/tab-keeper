@@ -2,11 +2,13 @@ import { useBillsViewModel } from "../viewmodel/bills.viewmodel";
 import { formatDate } from "../../../shared/utils/formatDate";
 import { formatPrice } from "../../../shared/utils/formatPrice";
 import { useEffect, useRef } from "react";
-import { Target } from "lucide-react";
+import { BillsSkeleton } from "../components/BillsSkeleton";
+import { LoaderCircle } from "lucide-react";
 
 export function BillsView({
   bills,
   loading,
+  initialLoading,
   error,
   getBills,
   hasMore,
@@ -44,36 +46,40 @@ export function BillsView({
   }
 
   return (
-    <main className="flex flex-col p-6 pb-24 md:pb-6" >
-      <section>
+    <main className="flex flex-col h-dvh p-6 pb-24 md:pb-4" >
+      <section className="flex min-h-0 flex-1 flex-col gap-6">
         <h1 className="mb-4 text-2xl font-bold text-white">Minhas contas</h1>  
 
-        <div className="flex h-dvh">
-          <ul className="flex mb-42 md:mb-12 lg:mb-24 min-h-0 flex-1 overflow-y-auto flex-col gap-6">
-            {bills.map((item) => (
-              <li key={item.id}>
-                <button className="flex flex-row w-full bg-[#2E2E32] rounded-sm p-4 text-left" onClick={() => goToBillProducts(item)}>
+        {initialLoading ? (
+          <BillsSkeleton/>
+        ) : (
+            <ul className="min-h-0 flex-1 space-y-4 overflow-y-auto">
+              {bills.map((item) => (
+                <li key={item.id}>
+                  <button className="flex flex-row w-full bg-[#2E2E32] rounded-sm p-4 text-left" onClick={() => goToBillProducts(item)}>
 
-                    <div className="flex flex-col w-full justify-between">
-                      <h2 className="font-bold text-white">{item.name}</h2>
-                      <p className=" text-sm text-[#9A9AA0]">Criado em: <span className="text-[#C9A24B]">{formatDate(item.created_at)}</span></p>
-                      <p className="text-sm text-[#9A9AA0]">Atualizado em: <span className="text-[#C9A24B]">{formatDate(item.updated_at)}</span></p>
-                    </div>
+                      <div className="flex flex-col w-full justify-between">
+                        <h2 className="font-bold text-white">{item.name}</h2>
+                        <p className=" text-sm text-[#9A9AA0]">Criado em: <span className="text-[#C9A24B]">{formatDate(item.created_at)}</span></p>
+                        <p className="text-sm text-[#9A9AA0]">Atualizado em: <span className="text-[#C9A24B]">{formatDate(item.updated_at)}</span></p>
+                      </div>
 
-                    <div className="flex flex-col text-right justify-center">
-                      <h2 className="text-xs text-[#9A9AA0]">Total</h2>
-                      <p className="font-bold whitespace-nowrap text-sm text-[#C9A24B]">R$ {formatPrice(item.total)}</p>
-                      <p className="font-semibold whitespace-nowrap text-xs text-[#FF0000]">{item.prepaid_amount ? "- R$ " + formatPrice(item.prepaid_amount) : null}</p>
-                    </div>
-                </button>
-              </li>
-            ))}
+                      <div className="flex flex-col text-right justify-center">
+                        <h2 className="text-xs text-[#9A9AA0]">Total</h2>
+                        <p className="font-bold whitespace-nowrap text-sm text-[#C9A24B]">R$ {formatPrice(item.total)}</p>
+                        <p className="font-semibold whitespace-nowrap text-xs text-[#FF0000]">{item.prepaid_amount ? "- R$ " + formatPrice(item.prepaid_amount) : null}</p>
+                      </div>
+                  </button>
+                </li>
+              ))}
 
-            {hasMore.current &&
-              <div ref={observerTarget}></div>
-            }
-          </ul>
-        </div>
+              {hasMore.current &&
+                <div className="flex justify-center" ref={observerTarget}>
+                  <LoaderCircle color="#C9A24B" className="animate-spin"/>
+                </div>
+              }
+            </ul>
+        )}
       </section>
 
 

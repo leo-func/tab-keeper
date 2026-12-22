@@ -7,6 +7,7 @@ const billsRepository = new BillsRepository()
 
 export function useBillsViewModel() {
     const [bills, setBills] = useState<Bill[]>([]);
+    const [initialLoading, setInitialLoading] = useState(true)
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -41,6 +42,7 @@ export function useBillsViewModel() {
         } finally {
             isLoading.current = false
             setLoading(false)
+            setInitialLoading(false)
         }
     }
 
@@ -61,6 +63,7 @@ export function useBillsViewModel() {
 
     return {
         bills,
+        initialLoading,
         loading,
         error,
         getBills,

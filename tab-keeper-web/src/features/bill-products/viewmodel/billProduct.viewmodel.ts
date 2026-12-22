@@ -21,7 +21,6 @@ export function useBillProductViewModel() {
 
     const { id } = useParams();
     const { state } = useLocation()
-    const navigate = useNavigate()
     
 
     useEffect(() => {

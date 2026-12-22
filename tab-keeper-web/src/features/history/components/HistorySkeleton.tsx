@@ -2,9 +2,6 @@ import { Skeleton } from "../../../shared/components/Skeleton";
 
 export function HistorySkeleton() {
 
-    
-
-
     return (
         <div className="flex flex-col gap-2 min-h-0 h-dvh overflow-hidden">
             <Skeleton className="h-3 w-20 shrink-0"/>
