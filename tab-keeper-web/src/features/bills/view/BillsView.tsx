@@ -3,7 +3,7 @@ import { formatDate } from "../../../shared/utils/formatDate";
 import { formatPrice } from "../../../shared/utils/formatPrice";
 import { useEffect, useRef } from "react";
 import { BillsSkeleton } from "../components/BillsSkeleton";
-import { LoaderCircle } from "lucide-react";
+import { ChevronRight, LoaderCircle } from "lucide-react";
 
 export function BillsView({
   bills,
@@ -56,7 +56,7 @@ export function BillsView({
             <ul className="min-h-0 flex-1 space-y-4 overflow-y-auto">
               {bills.map((item) => (
                 <li key={item.id}>
-                  <button className="flex flex-row w-full bg-[#2E2E32] rounded-sm p-4 text-left" onClick={() => goToBillProducts(item)}>
+                  <button className="group flex flex-row w-full items-center gap-4 bg-[#2E2E32] hover:bg-[#3A3A3F] duration-500 rounded-sm p-4 text-left" onClick={() => goToBillProducts(item)}>
 
                       <div className="flex flex-col w-full justify-between">
                         <h2 className="font-bold text-white">{item.name}</h2>
@@ -69,6 +69,8 @@ export function BillsView({
                         <p className="font-bold whitespace-nowrap text-sm text-[#C9A24B]">R$ {formatPrice(item.total)}</p>
                         <p className="font-semibold whitespace-nowrap text-xs text-[#FF0000]">{item.prepaid_amount ? "- R$ " + formatPrice(item.prepaid_amount) : null}</p>
                       </div>
+
+                      <ChevronRight className="text-[#9A9AA0] group-hover:text-[#ffff] group-hover:scale-115 duration-500"/>
                   </button>
                 </li>
               ))}
